@@ -9,6 +9,7 @@ import net.minecraft.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -34,7 +35,17 @@ public abstract class PlayerEntityModelMixin<T extends LivingEntity> extends Bip
         this.leftArm.pivotX = 6.12F;
         this.leftArm.pivotY = 0.71F + sneak;
         this.leftArm.roll -= (float) Math.toRadians(45);
-        this.leftSleeve.copyPositionAndRotation(this.leftArm);
-        this.rightSleeve.copyPositionAndRotation(this.rightArm);
+        fourarms$copy(this.leftArm, this.leftSleeve);
+        fourarms$copy(this.rightArm, this.rightSleeve);
+    }
+
+    @Unique
+    private static void fourarms$copy(ModelPart from, ModelPart to) {
+        to.pivotX = from.pivotX;
+        to.pivotY = from.pivotY;
+        to.pivotZ = from.pivotZ;
+        to.pitch = from.pitch;
+        to.yaw = from.yaw;
+        to.roll = from.roll;
     }
 }
