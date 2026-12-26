@@ -3,6 +3,6 @@
   "package": "fourarms.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": ["PlayerEntityMixin", "ServerPlayerEntityMixin", "PlayerScreenHandlerMixin"],
-  "client": ["InventoryScreenMixin"],
+  "client": ["InventoryScreenMixin", "PlayerEntityRendererMixin", "PlayerEntityModelMixin", "InGameHudMixin"],
   "injectors": { "defaultRequire": 1 }
 }

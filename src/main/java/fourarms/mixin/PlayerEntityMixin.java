@@ -6,7 +6,7 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtCompound;
 import net.minecraft.world.GameRules;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,18 +44,18 @@ public abstract class PlayerEntityMixin implements ExtraHands {
         fourarms$getExtra().setStack(slot, offhand);
     }
 
-    @Inject(method = "writeCustomDataToTag", at = @At("TAIL"))
-    private void fourarms$save(CompoundTag tag, CallbackInfo ci) {
+    @Inject(method = "writeCustomDataToNbt", at = @At("TAIL"))
+    private void fourarms$save(NbtCompound tag, CallbackInfo ci) {
         for (int i = 0; i < 2; i++) {
-            tag.put("FourArms" + i, fourarms$getExtra().getStack(i).toTag(new CompoundTag()));
+            tag.put("FourArms" + i, fourarms$getExtra().getStack(i).writeNbt(new NbtCompound()));
         }
         tag.putInt("FourArmsActive", fourarms$active + 1);
     }
 
-    @Inject(method = "readCustomDataFromTag", at = @At("TAIL"))
-    private void fourarms$load(CompoundTag tag, CallbackInfo ci) {
+    @Inject(method = "readCustomDataFromNbt", at = @At("TAIL"))
+    private void fourarms$load(NbtCompound tag, CallbackInfo ci) {
         for (int i = 0; i < 2; i++) {
-            fourarms$getExtra().setStack(i, ItemStack.fromTag(tag.getCompound("FourArms" + i)));
+            fourarms$getExtra().setStack(i, ItemStack.fromNbt(tag.getCompound("FourArms" + i)));
         }
         // If the game saved while a key was held, put the items back.
         fourarms$active = tag.getInt("FourArmsActive") - 1;
