@@ -13,7 +13,7 @@ import net.minecraft.client.render.entity.feature.FeatureRendererContext;
 import net.minecraft.client.render.entity.model.PlayerEntityModel;
 import net.minecraft.client.render.model.json.ModelTransformation;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.client.util.math.Vector3f;
+import net.minecraft.util.math.Vec3f;
 import net.minecraft.item.ItemStack;
 
 public class LowerArmsFeature extends FeatureRenderer<AbstractClientPlayerEntity, PlayerEntityModel<AbstractClientPlayerEntity>> {
@@ -61,8 +61,8 @@ public class LowerArmsFeature extends FeatureRenderer<AbstractClientPlayerEntity
         matrices.push();
         arm.rotate(matrices);
         matrices.translate((left ? 1 : -1) / 16.0, 2 / 16.0, 0);
-        matrices.multiply(Vector3f.POSITIVE_X.getDegreesQuaternion(-90));
-        matrices.multiply(Vector3f.POSITIVE_Y.getDegreesQuaternion(180));
+        matrices.multiply(Vec3f.POSITIVE_X.getDegreesQuaternion(-90));
+        matrices.multiply(Vec3f.POSITIVE_Y.getDegreesQuaternion(180));
         matrices.translate((left ? -1 : 1) / 16.0, 0.125, -0.625);
         MinecraftClient.getInstance().getHeldItemRenderer().renderItem(player, stack,
                 left ? ModelTransformation.Mode.THIRD_PERSON_LEFT_HAND : ModelTransformation.Mode.THIRD_PERSON_RIGHT_HAND,
