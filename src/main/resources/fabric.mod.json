@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "fourarms",
+  "version": "0.2.0",
+  "name": "Four Arms (test)",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["fourarms.FourArms"],
+    "client": ["fourarms.FourArmsClient"]
+  },
+  "mixins": ["fourarms.mixins.json"],
+  "depends": { "minecraft": "1.16.5", "fabric": "*", "fabricloader": ">=0.11.0" }
+}
